@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e0e10">
+  <meta name="robots" content="noindex">
+  <title>Coordenação · PASCOM</title>
+  <link rel="icon" href="../icons/favicon.png">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/app.css">
+  <link rel="stylesheet" href="coord.css">
+</head>
+<body class="coord">
+  <div class="splash"><img src="../icons/brasao.png" alt=""><span class="linha"></span></div>
+  <div id="raiz"></div>
+  <script src="../vendor/supabase.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/ui.js"></script>
+  <script>
+    window.PASCOM_SESSAO = "pascom-coord-sessao";   /* sessão separada do app do membro */
+    window.PASCOM_RECUPERACAO = /type=recovery/.test(location.hash + location.search);   /* veio do e-mail "esqueci a senha" */
+    window.PASCOM_ERRO_LINK = /error_description=/.test(location.hash);
+  </script>
+  <script src="../js/api.js"></script>
+  <script src="../js/gerador.js"></script>
+  <script src="../js/pdf.js"></script>
+  <script src="escala.js"></script>
+  <script src="acompanhar.js"></script>
+  <script src="pedidos.js"></script>
+  <script src="coord.js"></script>
+</body>
+</html>
