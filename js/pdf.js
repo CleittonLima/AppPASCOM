@@ -286,13 +286,15 @@ const PDFEscala = (() => {
       <div style="position:absolute;left:0;right:0;top:0;height:8px;background:#a33f48"></div>
       <div style="position:absolute;right:-110px;top:-110px;width:300px;height:300px;border-radius:50%;background:#a33f48;opacity:.25"></div>
       <div style="position:absolute;left:-80px;bottom:-120px;width:260px;height:260px;border-radius:50%;background:#a33f48;opacity:.18"></div>
-      ${logo ? `<img src="${logo}" style="position:relative;display:block;margin:30px auto 0;height:54px;width:auto;max-width:240px;object-fit:contain">` : ""}
-      <div style="position:relative;margin:24px auto 0;width:236px;height:236px;border-radius:50%;padding:6px;background:#a33f48">
-        <div style="width:100%;height:100%;border-radius:50%;border:5px solid #0e0e10;${fotoDados ? `background:url('${fotoDados}') center/cover` : "background:#2a2a30"};font-size:80px;font-weight:700;line-height:216px;color:#fff">${fotoDados ? "" : esc(ini)}</div></div>
-      <div style="position:relative;margin-top:24px;font-size:17px;font-weight:700;letter-spacing:.3em;color:#f07a84">FELIZ ANIVERSÁRIO</div>
-      <div style="position:relative;margin:6px 30px 0;font-size:${String(nome).length > 14 ? 40 : 50}px;font-weight:700;line-height:1.1">${esc(nome)}</div>
-      ${brasao ? `<img src="${brasao}" style="position:absolute;right:22px;bottom:18px;height:46px;width:auto">` : ""}
-      <div style="position:absolute;left:24px;bottom:22px;font-size:12px;color:#a7a7b0;text-align:left">${esc(config?.paroquia_nome || "Paróquia Nossa Senhora do Rosário")}</div>`;
+      ${logo ? `<img src="${logo}" style="position:relative;display:block;margin:24px auto 0;height:54px;width:auto;max-width:240px;object-fit:contain">` : ""}
+      <div style="position:relative;margin:18px auto 0;width:216px;height:216px;border-radius:50%;padding:6px;background:#a33f48">
+        <div style="width:100%;height:100%;border-radius:50%;border:5px solid #0e0e10;${fotoDados ? `background:url('${fotoDados}') center/cover` : "background:#2a2a30"};font-size:74px;font-weight:700;line-height:194px;color:#fff">${fotoDados ? "" : esc(ini)}</div></div>
+      <div style="position:relative;margin-top:18px;font-size:16px;font-weight:700;letter-spacing:.3em;color:#f07a84">FELIZ ANIVERSÁRIO</div>
+      <div style="position:relative;margin:6px 30px 0;font-size:${String(nome).length > 22 ? 32 : String(nome).length > 14 ? 40 : 48}px;font-weight:700;line-height:1.08">${esc(nome)}</div>
+      <div style="position:absolute;left:0;right:0;bottom:18px;display:flex;align-items:center;justify-content:center;gap:10px">
+        ${brasao ? `<img src="${brasao}" style="height:40px;width:auto;display:block">` : ""}
+        <span style="font-size:13px;color:#b9b9c2;letter-spacing:.02em">${esc(config?.paroquia_nome || "Paróquia Nossa Senhora do Rosário")}</span>
+      </div>`;
     caixa.append(el);
     try {
       await document.fonts?.ready;

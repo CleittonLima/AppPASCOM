@@ -294,7 +294,7 @@ async function abrirEditor(el) {
   const ym = `${ESC.ano}-${String(ESC.mes).padStart(2, "0")}`;
 
   if (!ESC.escala) {
-    if (idx < idxAtual) { el.innerHTML = `<div class="cartao"><div class="vazio"><div class="ico">🗓️</div><b>Sem escala de ${cap(nomeMes)}</b>Escalas antigas são apagadas sozinhas (o histórico de presença fica guardado).</div></div>`; return; }
+    if (idx < idxAtual) { el.innerHTML = `<div class="cartao"><div class="vazio"><div class="ico">🗓️</div><b>Sem escala de ${cap(nomeMes)}</b>Escalas antigas são apagadas sozinhas (o histórico de quem serviu fica guardado).</div></div>`; return; }
     const festasNoMes = E.festas.filter((f) => f.data_inicio.slice(0, 7) === ym);
     const comSelo = E.membros.filter((m) => m.ativo && m.insta).length;
     el.innerHTML = `<div class="cartao">
@@ -400,7 +400,7 @@ async function gerar(el) {
     if (!escala) {
       const velhas = E.escalas.filter((x) => x.ano * 12 + x.mes < ano * 12 + mes - 1);
       if (velhas.length && !(await UI.confirmar("Escala antiga será apagada",
-        `Ao criar ${nomeMes}, a escala de ${velhas.map((v) => MESES_NOME[v.mes - 1]).join(", ")} é apagada (o histórico de presença fica guardado).`, "Continuar"))) return;
+        `Ao criar ${nomeMes}, a escala de ${velhas.map((v) => MESES_NOME[v.mes - 1]).join(", ")} é apagada (o histórico de quem serviu fica guardado).`, "Continuar"))) return;
       [escala] = await q(sb.from("escalas").insert({ ano, mes }).select());
       await carregarEtapa5();
     }

@@ -500,3 +500,23 @@ a { color: var(--ac-esc); }
 .espera-cadeado { width: 74px; height: 74px; border-radius: 50%; display: grid; place-items: center; font-size: 32px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1); margin: 6px 0 18px; }
 .espera-msg-bloq { margin: 0 0 24px; font-size: 16px; line-height: 1.55; color: #e9e9ec; max-width: 320px; }
 .btn-fantasma-escuro { background: rgba(255, 255, 255, .08); color: #fff; border: 1px solid rgba(255, 255, 255, .14); min-width: 160px; }
+
+/* ---------- Guia "Como usar" ---------- */
+.guia { display: grid; gap: 10px; }
+.guia-item { background: var(--cartao); border: 1px solid var(--borda); border-radius: 18px; overflow: hidden; }
+.guia-item summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 14px 16px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.guia-item summary::-webkit-details-marker { display: none; }
+.guia-ico { width: 38px; height: 38px; flex: none; border-radius: 12px; display: grid; place-items: center; font-size: 19px; background: var(--ac-claro); }
+.guia-tit { flex: 1; min-width: 0; font-weight: 600; font-size: 15.5px; }
+.guia-seta { color: var(--texto-2); display: grid; transform: rotate(90deg); }
+.guia-item[open] .guia-seta { transform: rotate(-90deg); }
+.guia-item[open] summary { border-bottom: 1px solid var(--borda); }
+.guia-corpo { padding: 14px 16px 4px; font-size: 14.5px; line-height: 1.55; color: var(--texto); }
+.guia-corpo p { margin: 0 0 10px; }
+.guia-corpo ul { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 7px; }
+.guia-corpo li { position: relative; padding-left: 18px; }
+.guia-corpo li::before { content: ""; position: absolute; left: 2px; top: .6em; width: 7px; height: 7px; border-radius: 50%; background: var(--ac); }
+.guia-topo { text-align: center; padding: 6px 8px 16px; }
+.guia-topo .ico { font-size: 34px; }
+.guia-topo h3 { margin: 6px 0 4px; font-size: 20px; }
+.guia-topo p { margin: 0; color: var(--texto-2); font-size: 14px; }

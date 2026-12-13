@@ -440,7 +440,14 @@ const UI = (() => {
       <div class="bv-paroquia"><img src="${esc(brasao)}" alt=""><span>${esc(paroquia)}</span></div></div>`;
   }
 
-  return { ESPERA, textoRico, esperaHTML, proximas, horarioNoDia, descreverDia, descreverHorario, ORDINAIS, $, $$, esc, iniciais, aviso, carregando, folha, confirmar, painel,
+  /* ---------- Guia "Como usar" (lista que abre e fecha) ---------- */
+  function guiaHTML(secoes) {
+    return `<div class="guia">${secoes.map((x, i) => `<details class="guia-item" ${i === 0 ? "open" : ""}>
+      <summary><span class="guia-ico">${x.ico}</span><span class="guia-tit">${esc(x.titulo)}</span><span class="guia-seta">${ICONES.seta}</span></summary>
+      <div class="guia-corpo">${textoRico(x.texto)}</div></details>`).join("")}</div>`;
+  }
+
+  return { guiaHTML, ESPERA, textoRico, esperaHTML, proximas, horarioNoDia, descreverDia, descreverHorario, ORDINAIS, $, $$, esc, iniciais, aviso, carregando, folha, confirmar, painel,
     soNumeros, mascaraHora, lerHora, formatarTelefone, telefoneBonito, mascaraTelefone, telefoneValido,
     pin, escolherFoto, fotoParaWebp, recortar, seletorAniversario, lerAniversario, aniversarioBonito, hojeMMDD, corIgreja, tom, corClara, estiloIgreja, icoIgreja, DIAS, DIAS_CURTOS, MESES, MESES_CURTOS, hora, isoData, quando };
 })();

@@ -160,7 +160,7 @@ function telaNovaSenha() {
 const SECOES = [
   ["painel", "📊", "Painel"], ["pedidos", "🆕", "Pedidos de entrada"], ["escala", "🗓️", "Escala"], ["membros", "👥", "Membros"], ["igrejas", "⛪", "Igrejas"],
   ["eventos", "🎉", "Eventos e festas"], ["assiduidade", "📈", "Assiduidade"], ["aniversarios", "🎂", "Aniversariantes"],
-  ["dicas", "💡", "Dicas"], ["historico", "🕘", "Histórico"], ["config", "⚙️", "Configurações"]
+  ["dicas", "💡", "Dicas"], ["historico", "🕘", "Histórico"], ["config", "⚙️", "Configurações"], ["guia", "📘", "Como usar"]
 ];
 
 async function abrirPainel() {
@@ -217,7 +217,7 @@ function ir(secao) {
   const el = $("#secao");
   el.innerHTML = `<div class="aba" id="sec"></div>`;
   window.scrollTo({ top: 0 });
-  ({ painel: secPainel, pedidos: secPedidos, escala: secEscala, membros: secMembros, igrejas: secIgrejas, eventos: secEventos, assiduidade: secAssiduidade, aniversarios: secAniversarios, dicas: secDicas, historico: secHistorico, config: secConfig })[secao]($("#sec"));
+  ({ painel: secPainel, pedidos: secPedidos, escala: secEscala, membros: secMembros, igrejas: secIgrejas, eventos: secEventos, assiduidade: secAssiduidade, aniversarios: secAniversarios, dicas: secDicas, historico: secHistorico, config: secConfig, guia: secGuia })[secao]($("#sec"));
 }
 const recarregarSecao = async () => { await carregar(); atualizarContadorPedidos(); ir(E.secao); };
 
@@ -266,6 +266,7 @@ function secPainel(el) {
         <button class="item" data-novo="1"><span class="ico">➕</span><span class="txt"><b>Cadastrar membro</b><small>Para quem precisa de ajuda</small></span><span class="seta">${ICONES.seta}</span></button>
         <button class="item" data-ir="escala"><span class="ico">🗓️</span><span class="txt"><b>Escala do mês</b><small>Gerar, ajustar e publicar</small></span><span class="seta">${ICONES.seta}</span></button>
         <button class="item" data-ir="igrejas"><span class="ico">⛪</span><span class="txt"><b>Igrejas e horários</b><small>Vagas, postagem, exceções</small></span><span class="seta">${ICONES.seta}</span></button>
+        <button class="item" data-ir="guia"><span class="ico">📘</span><span class="txt"><b>Como usar o painel</b><small>Guia passo a passo da coordenação</small></span><span class="seta">${ICONES.seta}</span></button>
         <button class="item" data-ir="assiduidade"><span class="ico">📈</span><span class="txt"><b>Assiduidade</b><small>Quem serviu, postou e enviou o material</small></span><span class="seta">${ICONES.seta}</span></button>
         <button class="item" data-ir="dicas"><span class="ico">💡</span><span class="txt"><b>Dicas</b><small>Orientações para a equipe</small></span><span class="seta">${ICONES.seta}</span></button>
         <button class="item" data-ir="config"><span class="ico">⚙️</span><span class="txt"><b>Configurações</b><small>Links, contatos, chegada, logo</small></span><span class="seta">${ICONES.seta}</span></button>
@@ -918,7 +919,7 @@ async function secConfig(el) {
           <div class="exemplo">💡 Missa às 19h com <b>30</b> → "Chegue às 18h30" no card da escala. Cada igreja pode ter o seu.</div></div>
         <div class="campo" style="margin:0"><label>Quanto dura a missa (quando não tem término)</label>
           <div class="entrada-campo"><input id="c-dur" type="number" min="30" max="300" step="15" inputmode="numeric" value="${c.duracao_padrao_min || 90}"><span class="prefixo">min</span></div>
-          <div class="exemplo">💡 É quando libera o "Você foi?" e o "Enviei o material", e quando a próxima data da igreja avança.</div></div>
+          <div class="exemplo">💡 É quando libera o "Enviei o material" e quando a próxima data da igreja avança.</div></div>
       </div>
       <div class="cartao"><h3>🎬 Opções de "O que gosto de fazer"</h3>
         <p class="dica" style="margin:-6px 0 12px">Aparecem no cadastro e no perfil. Cada um ainda pode escrever outra.</p>

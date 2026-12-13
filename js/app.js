@@ -995,6 +995,7 @@ function abaPerfil(el) {
       ${item("aj-corrigir", "📝", "Corrigir nome ou telefone", "Pede à coordenação pelo WhatsApp")}
       ${item("aj-dicas", "💡", "Dicas da PASCOM", "Orientações para fotos e vídeos")}
       ${item("aj-arte", "🎨", "Pedir uma arte", "Abre o WhatsApp de quem faz as artes")}
+      ${item("aj-guia", "❓", "Como usar o app", "Escala, trocas, material e mais")}
       <button class="item" id="sair"><span class="ico" style="background:var(--perigo-claro);color:var(--perigo)">${ICONES.sair}</span><span class="txt"><b style="color:var(--perigo)">Sair</b></span></button>
     </div>
     ${rodape()}
@@ -1016,6 +1017,7 @@ function abaPerfil(el) {
     `Olá! Sou ${eu.nome_completo} (${UI.telefoneBonito(eu.telefone)}) e preciso corrigir meus dados no app da PASCOM.\n\nO que precisa mudar: `);
   $("#aj-dicas", el).onclick = () => irPara("dicas");
   $("#aj-arte", el).onclick = pedirArte;
+  $("#aj-guia", el).onclick = guiaMembro;
   $("#inativo", el).onchange = async (e) => {
     const ativo = !e.target.checked;
     try {
@@ -1153,3 +1155,23 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
 }
 
 iniciar();
+
+
+/* =====================================================================
+   COMO USAR O APP (guia da equipe)
+   ===================================================================== */
+const GUIA_MEMBRO = [
+  { ico: "🏠", titulo: "Início", texto: "É a primeira tela. Nela você vê:\n- *Sua próxima escala*, com o horário de chegada\n- Pedidos de troca que chegaram para você\n- Quem faz aniversário hoje\n- Os links da PASCOM (grupos, pasta) e o botão *Pedir uma arte*" },
+  { ico: "🗓️", titulo: "Ver a escala", texto: "Toque em *Escala* na barra de baixo.\n- *Próximas*: todas as missas do mês, com quem serve e quem posta\n- *Meus dias*: só as missas em que você está\n- *Passaram*: as que já aconteceram\n\nNo seu cartão aparece o *horário de chegada*. Chegue nesse horário, não no horário da missa.\n\nPara guardar a escala do mês, toque em *📄 Baixar* e escolha imagem, PDF ou texto." },
+  { ico: "📲", titulo: "Quem posta", texto: "Cada missa tem uma pessoa que posta no Instagram da paróquia (selo *📲 Insta*).\n\nSe você serviu e *não* é quem posta, mande suas fotos e vídeos para essa pessoa. O botão de WhatsApp aparece no seu cartão depois que a missa termina." },
+  { ico: "📤", titulo: "Depois da missa: enviar o material", texto: "Quando a missa termina, aparecem no seu cartão:\n- O botão para falar com quem posta pelo WhatsApp\n- A pasta do dia, se a coordenação colocou uma\n- *📤 Enviei o material*: toque depois de mandar tudo\n\nA coordenação acompanha quem já enviou." },
+  { ico: "🙋", titulo: "Não posso ir: como trocar", texto: "Na PASCOM ninguém falta: quem não pode ir troca com alguém.\n- No seu cartão, toque em *🙋 Não posso ir nesse dia*. O app abre uma mensagem pronta para pedir troca no grupo\n- Combinou com alguém? Toque em *Pedir troca* e escolha a pessoa\n- A pessoa recebe o pedido no Início dela. Se ela também tiver dia na escala, escolhe qual passa para você\n- A escala só muda quando ela aceita\n\nNa troca de *postagem*, só aparece quem tem o selo 📲 Insta." },
+  { ico: "🔁", titulo: "Recebi um pedido de troca", texto: "O pedido aparece no Início. Toque nele: se você tiver dias na escala, escolha qual passa em troca e toque em *Aceitar*. Se não tiver, é só aceitar e assumir o dia da pessoa. Se não puder, toque em *Recusar*." },
+  { ico: "🎨", titulo: "Pedir uma arte", texto: "No Início ou no Perfil, toque em *Pedir uma arte*. Preencha o assunto, o dia e os detalhes e escolha quem vai fazer. O WhatsApp abre com a mensagem pronta." },
+  { ico: "👤", titulo: "Seu perfil", texto: "No *Perfil* você pode:\n- Trocar a foto e o apelido\n- Marcar o que gosta de fazer (fotos, vídeos, artes...)\n- Colocar seu aniversário\n- Dizer *onde e quando pode servir*: isso ajuda a montar a escala\n- Ficar *inativo* por um tempo (você não entra nas próximas escalas)\n\nNome completo e telefone só a coordenação muda. Use *Corrigir nome ou telefone*." },
+  { ico: "📱", titulo: "Instalar no celular", texto: "Assim o app abre direto da tela inicial, como um aplicativo.\n\n*Android (Chrome):* toque nos três pontinhos ⋮ e depois em *Adicionar à tela inicial* (ou *Instalar app*).\n\n*iPhone (Safari):* toque no botão de compartilhar e depois em *Adicionar à Tela de Início*." },
+  { ico: "🔑", titulo: "Esqueci minha senha", texto: "Fale com a coordenação. Ela cria uma senha nova para você, e aí é só entrar com seu telefone e a senha nova." }
+];
+function guiaMembro() {
+  UI.painel("Como usar o app", `<div class="guia-topo"><div class="ico">📘</div><h3>Guia da PASCOM</h3><p>Toque em um assunto para abrir.</p></div>${UI.guiaHTML(GUIA_MEMBRO)}`);
+}
