@@ -170,6 +170,7 @@ async function abrirPainel() {
       ${SECOES.map(([id, i, t, breve]) => `<button class="menu-item ${breve ? "breve" : ""}" data-s="${id}"><span class="i">${i}</span>${t}</button>`).join("")}
       <div class="rodape-lateral">
         <div class="quem">Logado como <b>${esc(E.nome)}</b></div>
+        <a class="menu-item" href="../index.html#app" style="text-decoration:none"><span class="i">📱</span>Ir para o meu perfil</a>
         <button class="menu-item" id="sair"><span class="i">🚪</span>Sair</button>
       </div>
     </aside>
@@ -183,7 +184,7 @@ async function abrirPainel() {
   $("#cortina").onclick = () => menu(false);
   $$(".lateral [data-s]").forEach((b) => (b.onclick = () => { menu(false); ir(b.dataset.s); }));
   $("#sair").onclick = async () => {
-    if (!(await UI.confirmar("Sair da coordenação?", "Vai precisar da senha para entrar de novo.", "Sair", "btn-perigo"))) return;
+    if (!(await UI.confirmar("Sair da coordenação?", "Vai precisar da senha para entrar de novo. Para só ir ao seu perfil, use \"Ir para o meu perfil\".", "Sair", "btn-perigo"))) return;
     await API.sair(); telaLogin();
   };
   $("#secao").innerHTML = `<div class="esqueleto" style="height:120px;margin-top:10px"></div>`;

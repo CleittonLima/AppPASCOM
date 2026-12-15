@@ -147,6 +147,8 @@ a { color: var(--ac-esc); }
 .bv-sub { margin: 4px 0 26px; color: var(--cinza-claro); }
 .bv-btn { width: min(320px, 100%); }
 .bv-sair { margin-top: 14px; color: var(--cinza-claro); }
+.bv-painel { margin-top: 18px; display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 99px; text-decoration: none; font-weight: 600; font-size: 14.5px;
+  color: #fff; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .14); }
 .bv-paroquia { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: var(--cinza-claro); font-size: 13px; text-align: center; }
 .bv-paroquia img { height: 64px; width: auto; max-width: 120px; object-fit: contain; }
 

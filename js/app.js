@@ -36,7 +36,12 @@ async function iniciar() {
   if (u) {
     try {
       estado.eu = await API.eu();
-      if (estado.eu) { if (!portaria()) telaBoasVindas(); tirarSplash(); return; }
+      if (estado.eu) {
+        const voltouDoPainel = location.hash === "#app";             // veio do painel do coordenador
+        if (voltouDoPainel) history.replaceState(null, "", location.pathname);
+        if (!portaria()) { if (voltouDoPainel) await abrirApp(); else telaBoasVindas(); }
+        tirarSplash(); return;
+      }
       await API.sair();   // logado, mas não é membro (ex.: conta de coordenador)
     } catch (e) { UI.aviso(e.message, "erro"); }
   }
@@ -58,6 +63,10 @@ function paroquiaHTML() {
   const nome = c.paroquia_nome || "Paróquia Nossa Senhora do Rosário";
   return `<div class="bv-paroquia"><img src="${esc(brasaoParoquia())}" alt=""><span>${esc(nome)}</span></div>`;
 }
+// Este aparelho já entrou como coordenador alguma vez? (só aí aparece o atalho para o painel)
+const coordNesteAparelho = () => { try { return !!(localStorage.getItem("pascom-coord-sessao") || localStorage.getItem("pascom-coord-email")); } catch (e) { return false; } };
+const IR_PAINEL = "coordenador/index.html";
+
 const saudacao = () => { const h = new Date().getHours(); return h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite"; };
 
 function telaBoasVindas() {
@@ -69,6 +78,7 @@ function telaBoasVindas() {
       <p class="bv-sub">${esc(nomeSistema())}</p>
       <button class="btn btn-primario bv-btn" id="bv-entrar">Entrar no app →</button>
       <button class="link-coord bv-sair" id="bv-sair">Não é você? Sair</button>
+      ${coordNesteAparelho() ? `<a class="bv-painel" href="${IR_PAINEL}">🔐 Painel do coordenador</a>` : ""}
     </div>
     ${paroquiaHTML()}
   </div>`;
@@ -997,6 +1007,7 @@ function abaPerfil(el) {
       ${item("aj-arte", "🎨", "Pedir uma arte", "Abre o WhatsApp de quem faz as artes")}
       ${item("aj-guia", "❓", "Como usar o app", "Escala, trocas, material e mais")}
       <button class="item" id="sair"><span class="ico" style="background:var(--perigo-claro);color:var(--perigo)">${ICONES.sair}</span><span class="txt"><b style="color:var(--perigo)">Sair</b></span></button>
+      ${coordNesteAparelho() ? `<a class="item" href="${IR_PAINEL}" style="text-decoration:none;color:inherit"><span class="ico">🔐</span><span class="txt"><b>Painel do coordenador</b><small>Entra na área da coordenação</small></span><span class="seta">${ICONES.seta}</span></a>` : ""}
     </div>
     ${rodape()}
   </div>`;

@@ -1,6 +1,6 @@
 /* Service Worker: guarda a "casca" do app para abrir rápido e funcionar sem internet.
    Sempre que mudar algum arquivo, aumente a VERSAO para os celulares atualizarem. */
-const VERSAO = "pascom-v10";
+const VERSAO = "pascom-v11";
 const ARQUIVOS = [
   "./", "index.html", "manifest.json", "css/app.css",
   "vendor/supabase.js", "js/config.js", "js/ui.js", "js/api.js", "js/app.js", "js/pdf.js", "vendor/html2canvas.min.js", "vendor/jspdf.umd.min.js",

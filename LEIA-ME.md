@@ -12,7 +12,7 @@ App instalável no celular (PWA), feito em HTML/CSS/JS puro + Supabase, hospedad
 O banco já está pronto: os ajustes de cada etapa já foram rodados. A partir de agora:
 
 1. **Para atualizar o app:** envie os arquivos novos para o GitHub, substituindo os antigos.
-2. **Sempre que mudar algum arquivo:** aumente a `VERSAO` no começo do `sw.js` (ex.: `pascom-v10` → `pascom-v11`). Assim os celulares baixam a versão nova.
+2. **Sempre que mudar algum arquivo:** aumente a `VERSAO` no começo do `sw.js` (ex.: `pascom-v11` → `pascom-v12`). Assim os celulares baixam a versão nova.
 3. **Para adicionar ou tirar um coordenador:** use `banco/COORDENADORES_adicionar_ou_remover.sql` (instruções dentro dele).
 
 A pasta `banco/ajustes_ja_rodados/` guarda os ajustes das etapas 3, 4 e 7, só como registro. **Não precisa rodar de novo.**
